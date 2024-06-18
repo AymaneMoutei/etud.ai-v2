@@ -96,9 +96,9 @@ const RightSideBar = ({
       minutes += Math.floor((today?.time % 3600) / 60);
       seconds += (today?.time % 3600) % 60;
       setPeriodStudiedTime({
-        hours: hours,
-        minutes: minutes,
-        seconds: seconds,
+        hours: hours || 0,
+        minutes: minutes || 0,
+        seconds: seconds || 0,
       });
     } else if (selectedPeriod === "week") {
       let hours = 0;
@@ -115,9 +115,9 @@ const RightSideBar = ({
         }
       });
       setPeriodStudiedTime({
-        hours: hours,
-        minutes: minutes,
-        seconds: seconds,
+        hours: hours || 0,
+        minutes: minutes || 0,
+        seconds: seconds || 0,
       });
     } else if (selectedPeriod === "month") {
       let hours = 0;
@@ -134,9 +134,9 @@ const RightSideBar = ({
         }
       });
       setPeriodStudiedTime({
-        hours: hours,
-        minutes: minutes,
-        seconds: seconds,
+        hours: hours || 0,
+        minutes: minutes || 0,
+        seconds: seconds || 0,
       });
     } else {
       setPeriodStudiedTime({
