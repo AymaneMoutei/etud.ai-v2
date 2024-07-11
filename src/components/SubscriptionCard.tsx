@@ -5,7 +5,7 @@ import React from "react";
 const SERVER_URL =
   process.env.NODE_ENV === "development"
     ? "http://localhost:3000"
-    : "https://etud-ai.vercel.app";
+    : "https://www.etud.ai";
 
 export const SubscriptionCard = ({
   planType,
