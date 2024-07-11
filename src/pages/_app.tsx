@@ -10,8 +10,9 @@ import { Toaster } from "react-hot-toast";
 import "~/styles/globals.css";
 
 registerLicense(
-  "Ngo9BigBOggjHTQxAR8/V1NBaF5cXmZCekx0THxbf1x0ZFdMZV1bRH5PMyBoS35RckVnW31ecnFURmhcVkx3",
+  process.env.SYNC_FUSION_LICENSE_KEY ?? ""
 );
+
 
 const MyApp: AppType<{ session: Session | null }> = ({
   Component,
