@@ -10,7 +10,7 @@ import { SubscriptionCard } from "~/components/SubscriptionCard";
 
 const plan = {
   price: "10",
-  priceId: "price_1PP6yoJqvwobL8pV1VTXc2SI",
+  priceId: "price_1P2FNzIms4WQSZxh9hS3bX4w",
   planType: "Abonnement Pro",
   planDuration: "mois",
   planHeader: "mensuel",
