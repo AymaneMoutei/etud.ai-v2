@@ -44,7 +44,7 @@ export const EdnGPT = () => {
         {isFullscreenOpen && (
           <div className="fixed top-0 left-0 w-full h-full backdrop-blur-sm z-10"></div>
         )}
-        <iframe src="https://www.edngpt.com/" style={iframeStyle}></iframe>
+        <iframe src="https://chat.etud.ai/" style={iframeStyle}></iframe>
       </div>
       {isFullscreenOpen && (
         <Button
