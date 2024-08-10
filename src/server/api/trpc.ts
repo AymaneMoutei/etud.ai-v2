@@ -114,6 +114,10 @@ export const createTRPCRouter = t.router;
  */
 export const publicProcedure = t.procedure;
 
+export const config = {
+  maxDuration:60,
+}
+
 /**
  * Protected (authenticated) procedure
  *
