@@ -10,7 +10,7 @@ import { Toaster } from "react-hot-toast";
 import "~/styles/globals.css";
 
 registerLicense(
-  process.env.NEXT_PUBLIC_SYNCFUSION_LICENSE ?? ""
+  process.env.SYNCFUSION_LICENSE ?? ""
 );
 
 
