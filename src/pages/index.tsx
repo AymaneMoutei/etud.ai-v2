@@ -16,9 +16,9 @@ import { MidWrapper } from "../components/ui/MidWrapper";
 import { MobileView } from "../components/ui/MobileView";
 import { useRouter } from "next/router";
 
-export default function Home({
+export default function Home({                                              
   user,
-  myEvents,
+  myEvents,                               
 }: InferGetServerSidePropsType<typeof getServerSideProps> & {
   myEvents: any[];
 }) {
@@ -96,7 +96,7 @@ export default function Home({
 const SERVER_URL =
   process.env.NODE_ENV === "development"
     ? "http://localhost:3000"
-    : "https://www.etud.ai";
+    : "https://space.etud.ai";
 
 export const getServerSideProps = async (
   context: GetServerSidePropsContext,

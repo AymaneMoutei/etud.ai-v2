@@ -10,7 +10,7 @@ import { google } from "googleapis";
 const SERVER_URL =
   process.env.NODE_ENV === "development"
     ? "http://localhost:3000"
-    : "https://www.etud.ai";
+    : "https://space.etud.ai";
 
 export const calendarRouter = createTRPCRouter({
   getEvents: protectedProcedure.query(async ({ ctx }) => {

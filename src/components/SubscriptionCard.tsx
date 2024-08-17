@@ -5,7 +5,7 @@ import React from "react";
 const SERVER_URL =
   process.env.NODE_ENV === "development"
     ? "http://localhost:3000"
-    : "https://www.etud.ai";
+    : "https://space.etud.ai";
 
 export const SubscriptionCard = ({
   planType,
