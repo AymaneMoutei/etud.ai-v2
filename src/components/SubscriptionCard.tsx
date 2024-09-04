@@ -75,7 +75,7 @@ export const SubscriptionCard = ({
         </svg>
       </div>
       <div className="mb-4 flex flex-row gap-1">
-        <p className="font-Test text-4xl font-semibold">${price}</p>
+        <p className="font-Test text-4xl font-semibold">€{price}</p>
         <div className="flex flex-col justify-center text-xs text-gray-500">
           <p>par</p>
           <p>{planDuration}</p>

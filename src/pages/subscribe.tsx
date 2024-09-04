@@ -9,7 +9,7 @@ import { StripePricingTable } from "~/components/StripePricingTable";
 import { SubscriptionCard } from "~/components/SubscriptionCard";
 
 const plan = {
-  price: "10",
+  price: "20",
   priceId: "price_1P2FNzIms4WQSZxh9hS3bX4w",
   planType: "Abonnement Pro",
   planDuration: "mois",
@@ -53,7 +53,7 @@ function Subscribe() {
           </div>
           <div className="flex h-full w-full max-w-xl flex-col items-center px-6 pt-10">
             <p className="mb-8 w-full text-center text-2xl">
-              😔 Votre essai gratuit de 7 jours est terminé. Pour continuer à
+              😔 Votre essai gratuit de 3 jours est terminé. Pour continuer à
               utiliser Etud.ai, veuillez acheter un abonnement.
             </p>
             {/* <StripePricingTable /> */}

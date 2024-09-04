@@ -25,7 +25,7 @@ export const userRouter = createTRPCRouter({
         data: {
           isActive: true,
           status: "trial",
-          trialEnd: new Date(new Date().setDate(new Date().getDate() + 7)),
+          trialEnd: new Date(new Date().setDate(new Date().getDate() + 3)),
           newUser: false,
         },
       });
