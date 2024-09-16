@@ -6,8 +6,7 @@ export const subscription = [
   {
     planType: "Etud.ai subscription",
     price: "€20",
-    priceId: "price_1Phcd4Ims4WQSZxhpIlwOEKx,
-    
+    priceId: "price_1Phcd4Ims4WQSZxhpIlwOEKx",
   },
 ];
 
