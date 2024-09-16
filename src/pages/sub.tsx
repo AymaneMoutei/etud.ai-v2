@@ -5,8 +5,9 @@ import { StripePricingTable } from "~/components/StripePricingTable";
 export const subscription = [
   {
     planType: "Etud.ai subscription",
-    price: "€30",
-    priceId: "price_1P2FNzIms4WQSZxh9hS3bX4w",
+    price: "€20",
+    priceId: "price_1Phcd4Ims4WQSZxhpIlwOEKx,
+    
   },
 ];
 
