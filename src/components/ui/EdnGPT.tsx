@@ -35,9 +35,9 @@ export const EdnGPT = () => {
 
   return (
     <div className="flex flex-col gap-4 mb-8">
-      {/* Flex container for Tâches text and button */}
+      {/* Section for MedGPT iframe */}
       <div className="flex items-center justify-between w-full">
-        <p className="text-xl font-medium">Tâches</p>
+        <p className="text-xl font-medium">MedGPT</p>
         <Button
           className="ml-2 flex items-center justify-center p-0 w-10 h-10 border-[1px] border-gray-200 rounded-full"
           style={{
@@ -63,7 +63,13 @@ export const EdnGPT = () => {
         {isFullscreenOpen && (
           <div className="fixed top-0 left-0 w-full h-full backdrop-blur-sm z-10"></div>
         )}
-        <iframe src="https://chat.etud.ai/" style={iframeStyle}></iframe>
+        <iframe title="MedGPT" src="https://chat.etud.ai/" style={iframeStyle}></iframe>
+      </div>
+
+      {/* Section for Calendar and Tâches */}
+      <div className="flex items-center justify-between w-full mt-8">
+        {/* Add a calendar component here */}
+        <div className="calendar-component-placeholder"> {/* Placeholder for your calendar component */} </div>
       </div>
 
       {isFullscreenOpen && (
