@@ -3,6 +3,7 @@ import { useRouter } from "next/router";
 import { Button } from "@nextui-org/react";
 import { Modal, useDisclosure } from "@nextui-org/react";
 import React from "react";
+import openNewTabIcon from "public/newtab.png"; // Transparent background PNG
 
 export const EdnGPT = () => {
   const router = useRouter();
@@ -28,9 +29,27 @@ export const EdnGPT = () => {
         width: "100%",
       };
 
+  const handleOpenInNewTab = () => {
+    window.open("https://chat.etud.ai/", "_blank");
+  };
+
   return (
     <div className="flex flex-col gap-4 mb-8">
-      <p className="text-xl font-medium">Edn GPT</p>
+      {/* Flex container for Tâches text and button */}
+      <div className="flex items-center justify-between w-full">
+        <p className="text-xl font-medium">Tâches</p>
+        <Button
+          className="ml-2 flex items-center justify-center p-0 w-10 h-10 border-[1px] border-gray-200 rounded-full"
+          style={{
+            backgroundColor: "transparent",  // Ensure transparent background for button
+            boxShadow: "0 0 20px 0 rgba(0,0,0,0.1)",
+          }}
+          onClick={handleOpenInNewTab}
+        >
+          <img src={openNewTabIcon.src} alt="Open in new tab" className="h-6 w-6" />
+        </Button>
+      </div>
+
       <div className="border-2 rounded-lg overflow-hidden flex items-center justify-center border-gray-200 shadow-md w-full relative">
         <div className="absolute bottom-0 right-0 p-2">
           <Button
@@ -46,6 +65,7 @@ export const EdnGPT = () => {
         )}
         <iframe src="https://chat.etud.ai/" style={iframeStyle}></iframe>
       </div>
+
       {isFullscreenOpen && (
         <Button
           className="fixed top-4 right-4 z-[2000]"
