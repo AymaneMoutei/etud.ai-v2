@@ -607,6 +607,7 @@ const frequencyOptions = [
 //   { text: "J120", value: 120 },
 // ];
 const frequencyDays = [
+  "J0",
   "J1",
   "J2",
   "J3",
