@@ -52,7 +52,7 @@ function Onboarding() {
             <p className="text-xm font-Lato mb-6 text-gray-500">
               Merci de choisir Etud.ai pour vous aider à organiser votre vie
               académique. Nous sommes ravis de vous avoir parmi nous. Commencez
-              votre essai gratuit de 7 jours pour profiter de toutes les
+              votre essai gratuit de 3 jours pour profiter de toutes les
               fonctionnalités de notre plateforme. Aucune carte de crédit
               requise. 🚀
             </p>
