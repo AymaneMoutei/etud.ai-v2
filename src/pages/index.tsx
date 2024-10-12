@@ -16,16 +16,13 @@ import { MidWrapper } from "../components/ui/MidWrapper";
 import { MobileView } from "../components/ui/MobileView";
 import { useRouter } from "next/router";
 
-export default function Home({                                              
+export default function Home({
   user,
-  myEvents,                               
-}: InferGetServerSidePropsType<typeof getServerSideProps> & {
-  myEvents: any[];
-}) {
+}: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const router = useRouter();
   const { data: session, status } = useSession();
-  // const [user, setUser] = React.useState(myUser);
-  const [events, setEvents] = React.useState(myEvents);
+
+  const [events, setEvents] = React.useState<any[]>([]);
   const [selectedDate, setSelectedDate] = React.useState(new Date());
   const [currentDate, setCurrentDate] = React.useState(
     startOfWeek(new Date(), { weekStartsOn: 1 }),
@@ -51,6 +48,46 @@ export default function Home({
     }
   }, [session]);
 
+  // Fetch calendar data asynchronously after component mounts
+  React.useEffect(() => {
+    const fetchEvents = async () => {
+      try {
+        const res = await fetch("/api/calendar", {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include", // Include credentials for authentication
+        });
+
+        if (!res.ok) {
+          throw new Error(`Error fetching events: ${res.statusText}`);
+        }
+
+        const eventsData = await res.json();
+
+        if (eventsData.message || eventsData.error) {
+          setEvents([]);
+        } else {
+          const formattedEvents = eventsData.map((event: any) => ({
+            Id: event.id,
+            Subject: event.summary,
+            StartTime: event.start.dateTime || event.start.date,
+            EndTime: event.end.dateTime || event.end.date,
+          }));
+          setEvents(formattedEvents);
+        }
+      } catch (error) {
+        console.error("Error fetching events:", error);
+        setEvents([]);
+      }
+    };
+
+    if (status === "authenticated") {
+      fetchEvents();
+    }
+  }, [status]);
+
   if (status === "loading" || !user) {
     return <Loading />;
   }
@@ -63,10 +100,10 @@ export default function Home({
     <>
       <Head>
         <title>Etud.ai</title>
-        <meta name="description">
-          Etud.ai is a web application that helps students organize their
-          academic life.
-        </meta>
+        <meta
+          name="description"
+          content="Etud.ai is a web application that helps students organize their academic life."
+        />
       </Head>
       <AppWrapper>
         <LeftSideBar events={events} setEvents={setEvents} />
@@ -93,11 +130,7 @@ export default function Home({
   );
 }
 
-const SERVER_URL =
-  process.env.NODE_ENV === "development"
-    ? "http://localhost:3000"
-    : "https://space.etud.ai";
-
+// Remove the calendar fetching logic from getServerSideProps
 export const getServerSideProps = async (
   context: GetServerSidePropsContext,
 ) => {
@@ -135,32 +168,9 @@ export const getServerSideProps = async (
     };
   }
 
-  const res = await fetch(SERVER_URL + "/api/calendar", {
-    headers: {
-      cookie: context.req.headers.cookie ?? "",
-    },
-  });
-
-  const events = await res.json();
-
-  if (events.message || events.error) {
-    return {
-      props: {
-        user: session.user,
-        myEvents: [],
-      },
-    };
-  }
-
   return {
     props: {
       user: session.user,
-      myEvents: events.map((event: any) => ({
-        Id: event.id,
-        Subject: event.summary,
-        StartTime: event.start.dateTime || event.start.date,
-        EndTime: event.end.dateTime || event.end.date,
-      })),
     },
   };
 };
