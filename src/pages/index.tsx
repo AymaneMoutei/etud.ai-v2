@@ -15,6 +15,7 @@ import { AppWrapper } from "../components/ui/AppWrapper";
 import { MidWrapper } from "../components/ui/MidWrapper";
 import { MobileView } from "../components/ui/MobileView";
 import { useRouter } from "next/router";
+import { Analytics } from "@vercel/analytics/react"
 
 export default function Home({
   user,
@@ -122,6 +123,7 @@ export default function Home({
             setCurrentDate={setCurrentDate}
           />
           <EdnGPT />
+          <Analytics/>
           <TasksCalendar events={events} />
         </MidWrapper>
         <RightSideBar user={user} />

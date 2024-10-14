@@ -54,7 +54,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
       try {
         const newTokens = await auth.refreshAccessToken();
         const tokens = newTokens.credentials;
-
+        /*
         await db.account.update({
           where: { userId: userId },
           data: {
@@ -63,6 +63,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
             expires_at: tokens.expiry_date ? Math.floor(tokens.expiry_date / 1000) : null,
           },
         });
+        */
 
         auth.setCredentials({
           access_token: tokens.access_token,
