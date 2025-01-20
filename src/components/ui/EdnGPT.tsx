@@ -63,7 +63,7 @@ export const EdnGPT = () => {
         {isFullscreenOpen && (
           <div className="fixed top-0 left-0 w-full h-full backdrop-blur-sm z-10"></div>
         )}
-        <iframe title="MedGPT" src="https://chat.etud.ai/" style={iframeStyle}></iframe>
+        <iframe title="MedGPT" src="https://www.chatbase.co/chatbot-iframe/0P8DeaKqJu9Qqi5eC0KBc" style={iframeStyle}></iframe>
       </div>
 
       {/* Section for Calendar and Tâches */}
